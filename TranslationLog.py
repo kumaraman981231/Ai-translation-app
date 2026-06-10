@@ -1,12 +1,19 @@
 from datetime import date
-log=[]
+import json
+try:
+    with open("log.json", "r") as f:
+        log = json.load(f)
+except FileNotFoundError:
+    log = []
 
 def add_entry(text, language, tone):
     entry={"text":text,
            "language":language,
            "tone":tone,
-           "Date":date.today()}
+           "Date": str(date.today())}
     log.append(entry)
+    with open("log.json", mode="w") as log_file:
+        json.dump(log,log_file, indent=4)
     return entry
 
 def show_log():
